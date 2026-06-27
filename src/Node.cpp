@@ -149,4 +149,24 @@ bool Node::HandleQuery(std::unique_ptr<Message>& msg)
     return true;
 }
 
-bool Node::HandleResponse(std::unique_ptr<Message>& msg) {}
+bool Node::HandleResponse(std::unique_ptr<Message>& msg)
+{
+    Node* next = static_cast<Response*>(msg.get())->GetNextNode();
+    if (next && next->Busy())
+        return false;
+
+    m_busy = true;
+    auto response = std::unique_ptr<Response>(static_cast<Response*>(msg.release()));
+
+    if (next)
+    {
+        Response::Send(std::move(response), next);
+        return true;
+    }
+
+    Event* event = response->GetEvent();
+    std::cout << "Event queried: id=" << event->id
+            << ", pos=[" << event->pos.x << "," << event->pos.y << "], timeStamp=" << event->timeStamp << std::endl;
+
+    return true;
+}
