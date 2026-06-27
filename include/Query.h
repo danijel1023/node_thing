@@ -15,7 +15,7 @@ class Query : public Message
 {
 public:
     Query(Node* sender);
-    bool Alive() override;
+    bool Alive() const override;
 
     Node* GetNextNode(const std::unordered_map<EventID, RoutingInfo>& routingTable,
                       const std::vector<Node*>& nodes);

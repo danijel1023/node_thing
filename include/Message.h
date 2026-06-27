@@ -8,5 +8,5 @@ public:
     Message() = default;
     virtual ~Message() = default;
 
-    virtual bool Alive() = 0;
+    virtual bool Alive() const = 0;
 };

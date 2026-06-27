@@ -9,10 +9,7 @@ Query::Query(Node* sender)
     m_path.emplace(sender);
 }
 
-bool Query::Alive()
-{
-    return m_life > 0;
-}
+bool Query::Alive() const { return m_life > 0; }
 
 Node* Query::GetNextNode(const std::unordered_map<EventID, RoutingInfo>& routingTable,
                          const std::vector<Node*>& nodes)

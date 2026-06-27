@@ -7,7 +7,7 @@
 
 void Node::DetectEvent(const Event& event) { m_events.emplace_back(event); }
 void Node::UpdateNeighbours(std::vector<Node*>& neighbours) { m_nbrs = neighbours; }
-bool Node::Busy() { return m_busy; }
+bool Node::Busy() const { return m_busy; }
 
 void Node::ReceiveMessage(std::unique_ptr<Message> msg)
 {

@@ -33,7 +33,7 @@ public:
     void UpdateNeighbours(std::vector<Node*>& neighbours);
     Position pos;
 
-    bool Busy();
+    bool Busy() const;
 
 private:
     std::unordered_map<EventID, RoutingInfo> m_routingData;
