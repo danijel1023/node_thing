@@ -21,8 +21,14 @@ struct QueryInfo
 class Node
 {
 public:
-    Node(Position pos)
+    Node(const Position& pos)
         : pos(pos) {}
+
+    Node(const Node&) = delete;
+    Node& operator=(const Node&) = delete;
+
+    Node(Node&&) = default;
+    Node& operator=(Node&&) = default;
 
     void DetectEvent(const Event& event);
     void CreateQuery(EventID id, size_t timeStamp);
