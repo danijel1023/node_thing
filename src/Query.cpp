@@ -12,6 +12,7 @@ Query::Query(Node* sender, EventID id)
 
 bool Query::Alive() const { return m_life > 0; }
 EventID Query::GetEventID() const { return m_id; }
+std::stack<Node*> Query::GetPath() { return m_path; }
 
 Node* Query::GetNextNode(const std::unordered_map<EventID, RoutingInfo>& routingTable,
                          const std::vector<Node*>& nodes) const

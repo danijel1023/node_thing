@@ -19,6 +19,7 @@ public:
 
     Node* GetNextNode(const std::unordered_map<EventID, RoutingInfo>& routingTable,
                       const std::vector<Node*>& nodes) const;
+    std::stack<Node*> GetPath();
     static void Send(std::unique_ptr<Query> msg, Node* destination);
 
     EventID GetEventID() const;
