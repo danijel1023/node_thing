@@ -7,6 +7,7 @@
 
 void Node::UpdateNeighbours(std::vector<Node*>& neighbours) { m_nbrs = neighbours; }
 bool Node::Busy() const { return m_busy; }
+bool Node::KnowsEvent(EventID id) const { return m_routingData.contains(id); }
 
 void Node::DetectEvent(const Event& event)
 {

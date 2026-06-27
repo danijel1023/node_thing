@@ -41,6 +41,7 @@ public:
     Position pos;
 
     bool Busy() const;
+    bool KnowsEvent(EventID id) const;
 
 private:
     std::unordered_map<EventID, RoutingInfo> m_routingData;

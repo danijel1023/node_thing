@@ -43,7 +43,9 @@ void Query::Send(std::unique_ptr<Query> msg, Node* destination)
     if (msg->m_life == 0)
         return;
 
-    msg->m_life--;
+    if (!destination->KnowsEvent(msg->m_id))
+        msg->m_life--;
+
     msg->m_visited.emplace(destination);
     msg->m_path.emplace(destination);
     destination->ReceiveMessage(std::move(msg));
