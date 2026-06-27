@@ -4,7 +4,6 @@
 #include "Utils.h"
 
 Notifier::Notifier(Node* sender)
-    : Message(sender)
 {
     m_visited.emplace(sender);
 }

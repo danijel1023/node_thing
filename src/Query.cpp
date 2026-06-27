@@ -4,7 +4,6 @@
 
 
 Query::Query(Node* sender)
-    : Message(sender)
 {
     m_visited.emplace(sender);
     m_path.emplace(sender);
