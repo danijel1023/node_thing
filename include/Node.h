@@ -25,6 +25,7 @@ public:
         : pos(pos) {}
 
     void DetectEvent(const Event& event);
+    void CreateQuery(EventID id, size_t timeStamp);
     void ReceiveMessage(std::unique_ptr<Message> msg);
 
     void Update(size_t timeStamp);

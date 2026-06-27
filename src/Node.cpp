@@ -5,9 +5,21 @@
 #include "Query.h"
 #include "Response.h"
 
-void Node::DetectEvent(const Event& event) { m_events.emplace_back(event); }
 void Node::UpdateNeighbours(std::vector<Node*>& neighbours) { m_nbrs = neighbours; }
 bool Node::Busy() const { return m_busy; }
+
+void Node::DetectEvent(const Event& event)
+{
+    Stats::eventsCreated++;
+    m_events.emplace_back(event);
+}
+
+void Node::CreateQuery(EventID id, size_t timeStamp)
+{
+    Stats::queriesCreated++;
+    m_sentQueries.emplace_back(id, timeStamp);
+    m_msgQueue.emplace(std::make_unique<Query>(this, id));
+}
 
 void Node::ReceiveMessage(std::unique_ptr<Message> msg)
 {
@@ -136,6 +148,7 @@ bool Node::HandleQuery(std::unique_ptr<Message>& msg)
     {
         if (event.id == query->GetEventID())
         {
+            Stats::notifiersCreated++;
             std::unique_ptr<Response> response = std::make_unique<Response>(query->GetPath(), event);
             m_msgQueue.emplace(std::move(response));
             return true;
@@ -168,5 +181,17 @@ bool Node::HandleResponse(std::unique_ptr<Message>& msg)
     std::cout << "Event queried: id=" << event->id
             << ", pos=[" << event->pos.x << "," << event->pos.y << "], timeStamp=" << event->timeStamp << std::endl;
 
+
+    for (size_t i = 0; i < m_sentQueries.size(); i++)
+    {
+        QueryInfo query = m_sentQueries[i];
+        if (query.id == event->id)
+        {
+            m_sentQueries.erase(m_sentQueries.begin() + i);
+            break;
+        }
+    }
+
+    Stats::responsesReceived++;
     return true;
 }
