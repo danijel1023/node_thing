@@ -14,7 +14,7 @@ bool Query::Alive() const { return m_life > 0; }
 EventID Query::GetEventID() const { return m_id; }
 
 Node* Query::GetNextNode(const std::unordered_map<EventID, RoutingInfo>& routingTable,
-                         const std::vector<Node*>& nodes)
+                         const std::vector<Node*>& nodes) const
 {
     auto it = routingTable.find(m_id);
     if (it != routingTable.end())
