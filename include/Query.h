@@ -14,12 +14,14 @@
 class Query : public Message
 {
 public:
-    Query(Node* sender);
+    Query(Node* sender, EventID id);
     bool Alive() const override;
 
     Node* GetNextNode(const std::unordered_map<EventID, RoutingInfo>& routingTable,
                       const std::vector<Node*>& nodes);
     static void Send(std::unique_ptr<Query> msg, Node* destination);
+
+    EventID GetEventID() const;
 
 private:
     std::set<Node*> m_visited;

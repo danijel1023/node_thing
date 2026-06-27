@@ -3,13 +3,15 @@
 #include "Utils.h"
 
 
-Query::Query(Node* sender)
+Query::Query(Node* sender, EventID id)
+    : m_id(id)
 {
     m_visited.emplace(sender);
     m_path.emplace(sender);
 }
 
 bool Query::Alive() const { return m_life > 0; }
+EventID Query::GetEventID() const { return m_id; }
 
 Node* Query::GetNextNode(const std::unordered_map<EventID, RoutingInfo>& routingTable,
                          const std::vector<Node*>& nodes)

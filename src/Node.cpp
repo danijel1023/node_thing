@@ -55,7 +55,7 @@ void Node::Update(size_t timeStamp)
         QueryInfo query = m_sentQueries[i];
         if (query.timeStamp + ProgramParameters::queryResendTimeout >= timeStamp)
         {
-            m_msgQueue.emplace(std::make_unique<Query>(this));
+            m_msgQueue.emplace(std::make_unique<Query>(this, query.id));
             Stats::queriesCreated++;
 
             m_sentQueries.erase(m_sentQueries.begin() + i);
