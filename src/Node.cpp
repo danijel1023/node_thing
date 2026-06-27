@@ -4,6 +4,7 @@
 #include "Notifier.h"
 #include "Query.h"
 #include "Response.h"
+#include "Utils.h"
 
 void Node::UpdateNeighbours(std::vector<Node*>& neighbours) { m_nbrs = neighbours; }
 bool Node::Busy() const { return m_busy; }
@@ -13,6 +14,12 @@ void Node::DetectEvent(const Event& event)
 {
     Stats::eventsCreated++;
     m_events.emplace_back(event);
+
+    if (Utils::GetRand() < ProgramParameters::generateNotifier / 100.0)
+    {
+        Stats::notifiersCreated++;
+        m_msgQueue.emplace(std::make_unique<Notifier>(this));
+    }
 }
 
 void Node::CreateQuery(EventID id, size_t timeStamp)
@@ -80,7 +87,6 @@ void Node::Update(size_t timeStamp)
         return;
 
     std::unique_ptr<Message>& msgPtr = m_msgQueue.front();
-    m_msgQueue.pop();
 
     bool shouldPop;
     if (dynamic_cast<Notifier*>(msgPtr.get()))
