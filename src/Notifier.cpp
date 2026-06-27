@@ -8,7 +8,7 @@ Notifier::Notifier(Node* sender)
     m_visited.emplace(sender);
 }
 
-bool Notifier::Alive()
+bool Notifier::Alive() const
 {
     return m_life > 0;
 }

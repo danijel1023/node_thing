@@ -13,7 +13,7 @@ class Notifier : public Message
 {
 public:
     Notifier(Node* sender);
-    bool Alive() override;
+    bool Alive() const override;
 
     Node* GetNextNode(const std::vector<Node*>& nodes);
     static void Send(std::unique_ptr<Notifier> msg, Node* destination);
