@@ -2,7 +2,12 @@
 
 #include "Node.h"
 #include "Utils.h"
-Notifier::Notifier(Node* sender): Message(sender) {}
+
+Notifier::Notifier(Node* sender)
+    : Message(sender)
+{
+    m_visited.emplace(sender);
+}
 
 bool Notifier::Alive()
 {
@@ -33,5 +38,6 @@ void Notifier::Send(std::unique_ptr<Notifier> msg, Node* destination)
         return;
 
     msg->m_life--;
+    msg->m_visited.emplace(destination);
     destination->ReceiveMessage(std::move(msg));
 }
