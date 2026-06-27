@@ -11,6 +11,10 @@ public:
 
 private:
     std::shared_ptr<std::vector<Node>> m_nodes;
+    std::vector<Node*> m_queryNodes;
+
+    size_t m_queryTickCounter = 1;
+    EventID m_lastEventId = 0;
 
     void Step(size_t timeStamp);
 };
