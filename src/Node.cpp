@@ -136,7 +136,7 @@ bool Node::HandleQuery(std::unique_ptr<Message>& msg)
     {
         if (event.id == query->GetEventID())
         {
-            std::unique_ptr<Response> response = std::make_unique<Response>(query->GetPath());
+            std::unique_ptr<Response> response = std::make_unique<Response>(query->GetPath(), event);
             m_msgQueue.emplace(std::move(response));
             return true;
         }
