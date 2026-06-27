@@ -117,8 +117,36 @@ bool Node::HandleQuery(std::unique_ptr<Message>& msg)
     }
 
     Node* next = static_cast<Query*>(msg.get())->GetNextNode(m_routingData, m_nbrs);
-    if (next->Busy())
+    if (next && next->Busy())
         return false;
+
+    m_busy = true;
+
+    auto query = std::unique_ptr<Query>(static_cast<Query*>(msg.release()));
+
+    // 'this' is not the node with asked event
+    if (next)
+    {
+        Query::Send(std::move(query), next);
+        return true;
+    }
+
+    // 'this' detected the queried event
+    for (auto& event: m_events)
+    {
+        if (event.id == query->GetEventID())
+        {
+            std::unique_ptr<Response> response = std::make_unique<Response>(query->GetPath());
+            m_msgQueue.emplace(std::move(response));
+            return true;
+        }
+    }
+
+    // INTERNAL ERROR - should never happen!
+    std::cerr <<
+            "[ERROR] 'this' contains the EventID in the routing table with distance 0 but doesn't have the event."
+            << std::endl;
+    return true;
 }
 
 bool Node::HandleResponse(std::unique_ptr<Message>& msg) {}
