@@ -1,13 +1,15 @@
 #pragma once
-#include <memory>
 
 class Node;
 
 class Message
 {
 public:
-    Message(std::weak_ptr<Node> sender);
+    Message(Node* sender);
+    virtual ~Message() = default;
+
+    virtual bool Alive() = 0;
 
 private:
-    std::weak_ptr<Node> m_sender;
+    Node* m_sender;
 };
