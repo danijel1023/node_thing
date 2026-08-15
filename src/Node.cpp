@@ -155,9 +155,10 @@ bool Node::HandleQuery(std::unique_ptr<Message>& msg)
     {
         if (event.id == query->GetEventID())
         {
-            Stats::notifiersCreated++;
             std::unique_ptr<Response> response = std::make_unique<Response>(query->GetPath(), event);
             m_msgQueue.emplace(std::move(response));
+
+            Stats::responsesCreated++;
             return true;
         }
     }
