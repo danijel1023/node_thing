@@ -17,8 +17,13 @@ void Node::DetectEvent(const Event& event)
 
     if (Utils::GetRand() < ProgramParameters::generateNotifier / 100.0)
     {
+        auto notifier = std::make_unique<Notifier>(this);
         Stats::notifiersCreated++;
-        m_msgQueue.emplace(std::make_unique<Notifier>(this));
+
+        m_routingData.emplace(event.id, RoutingInfo(nullptr, 0));
+
+        SyncRoutingInfo(notifier->routingData);
+        m_msgQueue.emplace(std::move(notifier));
     }
 }
 
