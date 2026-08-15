@@ -64,7 +64,6 @@ void Node::SyncRoutingInfo(std::unordered_map<EventID, RoutingInfo>& routingData
 }
 
 
-
 void Node::Update(size_t timeStamp)
 {
     if (m_busy)
@@ -151,7 +150,7 @@ bool Node::HandleQuery(std::unique_ptr<Message>& msg)
     }
 
     // 'this' detected the queried event
-    for (auto& event: m_events)
+    for (auto& event : m_events)
     {
         if (event.id == query->GetEventID())
         {
@@ -165,8 +164,8 @@ bool Node::HandleQuery(std::unique_ptr<Message>& msg)
 
     // INTERNAL ERROR - should never happen!
     std::cerr <<
-            "[ERROR] 'this' contains the EventID in the routing table with distance 0 but doesn't have the event."
-            << std::endl;
+        "[ERROR] 'this' contains the EventID in the routing table with distance 0 but doesn't have the event."
+        << std::endl;
     return true;
 }
 
@@ -187,7 +186,7 @@ bool Node::HandleResponse(std::unique_ptr<Message>& msg)
 
     Event* event = response->GetEvent();
     std::cout << "Event queried: id=" << event->id
-            << ", pos=[" << event->pos.x << "," << event->pos.y << "], timeStamp=" << event->timeStamp << std::endl;
+        << ", pos=[" << event->pos.x << "," << event->pos.y << "], timeStamp=" << event->timeStamp << std::endl;
 
 
     for (size_t i = 0; i < m_sentQueries.size(); i++)
