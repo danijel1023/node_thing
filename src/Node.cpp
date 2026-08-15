@@ -47,7 +47,7 @@ void Node::FinishUpdate()
 
 void Node::SyncRoutingInfo(std::unordered_map<EventID, RoutingInfo>& routingData)
 {
-    for (auto [eventID, info]: routingData)
+    for (auto [eventID, info] : routingData)
     {
         auto it = m_routingData.find(eventID);
 
@@ -57,7 +57,7 @@ void Node::SyncRoutingInfo(std::unordered_map<EventID, RoutingInfo>& routingData
             m_routingData.at(eventID) = info;
     }
 
-    for (auto [eventID, info]: m_routingData)
+    for (auto [eventID, info] : m_routingData)
     {
         auto it = routingData.find(eventID);
 
