@@ -52,7 +52,7 @@ void Node::SyncRoutingInfo(std::unordered_map<EventID, RoutingInfo>& routingData
         auto it = m_routingData.find(eventID);
 
         if (it == m_routingData.end())
-            m_routingData.at(eventID) = info;
+            m_routingData.emplace(eventID, info);
         else if (it->second.distance > info.distance)
             m_routingData.at(eventID) = info;
     }
@@ -62,7 +62,7 @@ void Node::SyncRoutingInfo(std::unordered_map<EventID, RoutingInfo>& routingData
         auto it = routingData.find(eventID);
 
         if (it == routingData.end())
-            routingData.at(eventID) = info;
+            routingData.emplace(eventID, info);
         else if (it->second.distance > info.distance)
             routingData.at(eventID) = info;
     }
