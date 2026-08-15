@@ -31,12 +31,19 @@ Node* Notifier::GetNextNode(const std::vector<Node*>& nodes)
         return nodes[Utils::GetRand() * nodes.size()];
 }
 
-void Notifier::Send(std::unique_ptr<Notifier> msg, Node* destination)
+void Notifier::Send(std::unique_ptr<Notifier> msg, Node* from, Node* destination)
 {
     if (msg->m_life == 0)
         return;
 
+    for (auto& field: msg->routingData)
+    {
+        field.second.distance++;
+        field.second.next = from;
+    }
+
     msg->m_life--;
     msg->m_visited.emplace(destination);
+
     destination->ReceiveMessage(std::move(msg));
 }

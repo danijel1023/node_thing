@@ -122,7 +122,7 @@ bool Node::HandleNotifier(std::unique_ptr<Message>& msg)
 
     auto notifier = std::unique_ptr<Notifier>(static_cast<Notifier*>(msg.release()));
     SyncRoutingInfo(notifier->routingData);
-    Notifier::Send(std::move(notifier), next);
+    Notifier::Send(std::move(notifier), this, next);
 
     return true;
 }

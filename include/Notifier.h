@@ -16,7 +16,7 @@ public:
     bool Alive() const override;
 
     Node* GetNextNode(const std::vector<Node*>& nodes);
-    static void Send(std::unique_ptr<Notifier> msg, Node* destination);
+    static void Send(std::unique_ptr<Notifier> msg, Node* from, Node* destination);
 
     std::unordered_map<EventID, RoutingInfo> routingData;
 
