@@ -22,7 +22,7 @@ void Response::Send(std::unique_ptr<Response> msg, Node* destination)
 
 Event* Response::GetEvent()
 {
-    if (m_path.empty())
+    if (!m_path.empty())
         return nullptr;
     else
         return &m_event;
